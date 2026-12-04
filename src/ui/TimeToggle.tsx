@@ -11,14 +11,23 @@ export function TimeToggle() {
   const time = useStadium((s) => s.time)
   const setTime = useStadium((s) => s.setTime)
   return (
-    <div role="radiogroup" aria-label="Time of day" className="glass flex rounded-full p-1">
+    <div
+      role="radiogroup"
+      aria-label="Time of day"
+      className="glass relative grid auto-cols-fr grid-flow-col rounded-full p-1"
+    >
+      <span
+        aria-hidden
+        className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-accent shadow-md transition-[translate] duration-400 ease-[cubic-bezier(.32,.72,0,1)]"
+        style={{ translate: `${Object.keys(TIMES).indexOf(time) * 100}%` }}
+      />
       {(Object.keys(TIMES) as TimeOfDay[]).map((t) => (
         <button
           key={t}
           role="radio"
           aria-checked={time === t}
           onClick={() => setTime(t)}
-          className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${time === t ? 'bg-accent text-accent-ink' : 'text-mute hover:text-ink'}`}
+          className={`relative flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition active:scale-95 ${time === t ? 'text-accent-ink' : 'text-mute hover:text-ink'}`}
         >
           <svg
             viewBox="0 0 24 24"

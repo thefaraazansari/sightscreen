@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { stadiums } from '../stadiums/catalog'
 import { AusFlag, Flag } from './Flags'
+import { Clouds, Stars } from './Sky'
 
 const STADIUMS = Object.values(stadiums)
 const FONT = { fontFamily: "'DM Serif Display', serif" }
@@ -184,6 +185,47 @@ function WavingFlag({ show, au }: { show: boolean; au: boolean }) {
   )
 }
 
+/** One floodlight: a lamp glow in a top corner and its beam, sweeping very slowly. */
+function Floodlight({ right = false }: { right?: boolean }) {
+  return (
+    <div className={`absolute top-0 size-0 ${right ? 'right-[4%] -scale-x-100' : 'left-[4%]'}`}>
+      <div
+        className="absolute -left-[60vmax] -top-[60vmax] size-[120vmax] rounded-full"
+        style={{
+          background:
+            'conic-gradient(from 112deg, transparent, rgb(190 215 255 / 0.2) 14deg, transparent 30deg)',
+          maskImage: 'radial-gradient(closest-side, black, transparent)',
+          animation: `beam ${right ? 17 : 13}s ease-in-out infinite alternate`,
+        }}
+      />
+      <div className="absolute -left-40 -top-40 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(225_238_255/0.55),transparent)]" />
+    </div>
+  )
+}
+
+/** Match-night dusk: stars, drifting cloud, floodlights and the glow of the city on the horizon. */
+function Backdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <Stars />
+      <Clouds
+        rgb="0.95 0.6 0.65"
+        seed={9}
+        freq="0.005 0.012"
+        opacity={0.35}
+        top="35%"
+        duration={60}
+        scale={2}
+      />
+      <Floodlight />
+      <Floodlight right />
+      <div className="absolute inset-x-[-20%] bottom-[-35%] h-[75%] bg-[radial-gradient(closest-side,rgb(255_196_120/0.75),transparent)]" />
+    </div>
+  )
+}
+
+const EASE = 'ease-[cubic-bezier(.32,.72,0,1)]'
+
 /** Landing page: two postcards, each a zoomed shot of the real 3D stadium. Fits one screen, never scrolls. */
 export default function Landing() {
   // the flag of the card being hovered or focused takes over the page background
@@ -192,28 +234,38 @@ export default function Landing() {
   const off = () => setHot(null)
   return (
     <div
-      className={`relative flex h-svh flex-col gap-3 overflow-hidden px-5 pt-9 pb-5 transition-colors duration-700 md:gap-[50px] md:pt-16 md:pb-8 ${au ? 'text-white' : 'text-[#fff1e0]'}`}
+      className={`relative flex h-svh flex-col justify-center gap-4 overflow-hidden px-4 py-5 transition-colors duration-700 md:gap-8 md:px-8 md:py-8 short:gap-3 short:py-3 ${au ? 'text-white' : 'text-[#fff1e0]'}`}
       style={{
-        background: 'linear-gradient(165deg,#0f2347 0%,#3b2a5a 30%,#a4474f 65%,#ff9f55 100%)',
+        background:
+          'linear-gradient(180deg, #030716 0%, #101c46 34%, #3d2a63 60%, #a8486a 82%, #f58a52 100%)',
       }}
     >
+      <Backdrop />
       <WavingFlag show={hot === 'in'} au={false} />
       <WavingFlag show={au} au />
 
-      <h1
-        className={`relative mx-auto w-full max-w-6xl text-3xl md:text-5xl ${au ? '[text-shadow:0_2px_14px_rgb(0_20_80/.9)]' : ''}`}
-        style={FONT}
+      {/* its own glass surface, so the title stays readable over either flag */}
+      <header
+        data-time="night"
+        className="glass materialize relative mx-auto shrink-0 rounded-full px-8 py-3 md:px-10 md:py-4 short:px-6 short:py-2"
       >
-        Sight<span className={au ? 'text-[#7db8ff]' : 'text-[#ffb066]'}>Screen</span>
-      </h1>
-      <ul className="relative mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-rows-2 gap-6 md:grid-cols-2 md:grid-rows-1 md:gap-14">
-        {STADIUMS.map((s) => {
+        <h1
+          className="text-2xl leading-none tracking-[-0.02em] md:text-3xl short:text-xl"
+          style={FONT}
+        >
+          Sight<span className="text-[#ffb066]">Screen</span>
+        </h1>
+      </header>
+      <ul className="relative mx-auto grid min-h-0 w-full max-w-6xl flex-1 grid-rows-2 gap-4 md:gap-8 landscape:max-h-[34rem] landscape:grid-cols-2 landscape:grid-rows-1">
+        {STADIUMS.map((s, i) => {
           const F = s.flag === 'au' ? AusFlag : Flag
-          const on = () => setHot(s.flag === 'au' ? 'au' : 'in')
+          const flag = s.flag === 'au' ? 'au' : 'in'
+          const on = () => setHot(flag)
           return (
             <li
               key={s.slug}
-              className="h-full max-h-[30rem] min-h-0 self-start"
+              className="materialize min-h-0"
+              style={{ animationDelay: `${80 * (i + 1)}ms` }}
               onPointerEnter={on}
               onPointerLeave={off}
               onFocus={on}
@@ -221,33 +273,61 @@ export default function Landing() {
             >
               <a
                 href={href(s.slug)}
-                className="group flex size-full flex-col overflow-hidden rounded-[2rem] bg-white text-[#0d2547] ring-1 ring-white/40 transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#0b6bdc]"
+                className={`group relative block size-full overflow-hidden rounded-[2rem] bg-[#14305c] text-white shadow-xl ring-1 ring-white/30 transition duration-500 ${EASE} hover:-translate-y-1.5 hover:shadow-2xl focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white active:scale-[.98] active:duration-100`}
               >
-                <div className="min-h-0 flex-1 overflow-hidden bg-[#14305c]">
-                  <img
-                    src={`${import.meta.env.BASE_URL}previews/${s.slug}.jpg`}
-                    alt={`${s.name} in 3D from above`}
-                    width={1324}
-                    height={1000}
-                    className="size-full object-cover object-center brightness-[1.18] transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex shrink-0 items-center gap-4 p-5 md:p-9">
-                  <F className="h-11 w-auto shrink-0 md:h-12" />
-                  <div>
-                    <h2 className="text-2xl leading-8 md:text-3xl md:leading-9" style={FONT}>
+                <img
+                  src={`${import.meta.env.BASE_URL}previews/${s.slug}.jpg`}
+                  alt={`${s.name} in 3D from above`}
+                  width={1324}
+                  height={1000}
+                  className={`absolute inset-0 size-full object-cover object-center brightness-[1.18] transition-transform duration-700 ${EASE} group-hover:scale-105`}
+                />
+                <div
+                  data-time="night"
+                  className="glass absolute inset-x-2 bottom-2 flex items-center gap-2.5 rounded-3xl p-2.5 md:inset-x-3 md:bottom-3 md:p-3 xl:gap-4 xl:p-4 short:p-2"
+                >
+                  <F className="h-7 w-auto shrink-0 xl:h-10 short:h-7" />
+                  <div className="min-w-0 flex-1">
+                    <h2
+                      className="text-base leading-5 text-balance xl:text-2xl xl:leading-8 short:text-base short:leading-5"
+                      style={FONT}
+                    >
                       {s.name}
                     </h2>
-                    <p className="mt-1 text-[11px] leading-4 font-semibold tracking-[0.2em] uppercase">
-                      {s.city}
+                    <p className="text-xs font-medium text-mute xl:text-sm short:text-xs">
+                      {s.city} · {s.stands.length} stands
                     </p>
                   </div>
+                  <span
+                    aria-hidden
+                    className="grid size-8 shrink-0 xl:size-9 place-items-center rounded-full bg-white/15 transition-colors group-hover:bg-white group-hover:text-[#0d2547]"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="size-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="m9 6 6 6-6 6" />
+                    </svg>
+                  </span>
                 </div>
               </a>
             </li>
           )
         })}
       </ul>
+      <p
+        data-time="night"
+        className="glass materialize relative mx-auto flex shrink-0 items-center gap-2.5 rounded-full px-4 py-2 text-xs font-semibold md:text-sm short:py-1 short:text-xs"
+        style={{ animationDelay: '240ms' }}
+      >
+        <i aria-hidden className="size-2 animate-pulse rounded-full bg-[#ffb066]" />
+        More stadiums coming soon
+      </p>
     </div>
   )
 }

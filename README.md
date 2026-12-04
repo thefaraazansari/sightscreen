@@ -1,24 +1,45 @@
+<div align="center">
+
+<img src="public/favicon.svg" alt="" width="72">
+
 # SightScreen
 
-See your seat's view before you buy the ticket. SightScreen is a browser-based, interactive 3D seat-view previewer for cricket stadiums. Buying a ticket usually means guessing from a flat seating chart, and you only learn about a blocked view, a long throw to the pitch or glare from the sun once you are in your seat. SightScreen removes that guesswork.
+**See your seat's view before you buy the ticket.**
 
-Orbit and zoom around a 3D model of the ground, pick a stand, block or seat, and see the pitch from exactly there. Switch the time of day to check sun, shade and floodlit evenings. When you have found a seat you like, jump straight to a booking site. Nothing to install and no account needed.
+[![Deploy](https://github.com/thefaraazansari/sightscreen/actions/workflows/deploy.yml/badge.svg)](https://github.com/thefaraazansari/sightscreen/actions/workflows/deploy.yml)
+[![Live Demo](https://img.shields.io/badge/demo-live-2ea043)](https://thefaraazansari.github.io/sightscreen/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-🏟️ Find your view → [<u>thefaraazansari.github.io/sightscreen</u>](https://thefaraazansari.github.io/sightscreen/)
+### [🏟️ Live Demo](https://thefaraazansari.github.io/sightscreen/)
+
+</div>
+
+Buying a ticket usually means guessing from a flat seating chart, and you only learn about a blocked view or a long throw to the pitch once you are in your seat. SightScreen is an interactive 3D seat-view previewer for cricket stadiums that removes the guesswork. Nothing to install and no account needed.
+
+## Features
+
+- 🏟️ **Two stadiums in 3D**: Wankhede Stadium and the Melbourne Cricket Ground, with their surroundings
+- 💺 **Seat views**: pick a stand, block and seat, then look around from exactly there
+- 🌗 **Day, evening and night** lighting
+- 🎟️ **Booking links** to ticket sites once you find a seat
+- 🔗 **Shareable links** that remember the stadium and time of day
+- 📱 **Responsive glass UI** for desktop, tablet and phone, with a draggable panel on phones
 
 <table>
   <tr>
     <td align="center">
-      <img src="public/previews/wankhede-stadium.jpg" alt="Wankhede Stadium in 3D" width="420"><br>
-      🏏 Wankhede Stadium · Mumbai
+      <img src="docs/previews/stadium.jpg" alt="Wankhede Stadium overview with the list of stands" width="420"><br>
+      🏏 Explore the ground · Pick a stand
     </td>
     <td width="40"></td>
     <td align="center">
-      <img src="public/previews/melbourne-cricket-ground.jpg" alt="Melbourne Cricket Ground in 3D" width="420"><br>
-      🏏 Melbourne Cricket Ground · Melbourne
+      <img src="docs/previews/seat-view.jpg" alt="View of the pitch from a seat at night, with booking links" width="420"><br>
+      💺 View from your seat · Book it
     </td>
   </tr>
 </table>
+
+<div align="center">🚧 <b>More stadiums coming soon</b></div>
 
 ## Tech Stack
 
@@ -73,6 +94,10 @@ Every push to `main` runs the workflow in `.github/workflows/deploy.yml`. It has
 A push that arrives while a run is in progress waits for it to finish instead of cancelling it. If several pushes arrive during one run, only the newest one waits and the older ones are skipped, so they get no release of their own. A failed build or deploy means no release is created.
 
 One-time setup: in the repo go to Settings → Pages → Source and choose **GitHub Actions**.
+
+## License
+
+[MIT](LICENSE) © 2026 Faraaz Ansari
 
 ---
 

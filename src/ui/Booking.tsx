@@ -31,7 +31,7 @@ export function BookingLinks() {
               href={b.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-center gap-1.5 rounded-xl border border-line px-1.5 py-2.5 text-center text-ink no-underline transition-colors hover:bg-accent/10"
+              className="flex flex-col items-center gap-1.5 rounded-2xl bg-ink/5 px-1.5 py-2.5 text-center text-ink no-underline transition hover:bg-accent/10 active:scale-[.97]"
             >
               <span className="logo" style={{ '--zoom': b.zoom } as React.CSSProperties}>
                 <img src={b.icon} alt="" loading="lazy" />

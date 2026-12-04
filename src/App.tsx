@@ -3,8 +3,10 @@ import { loadScene, preloadStadium, seatLabel, STANDS } from './stadiums/current
 import { zoomBy } from './stadiums/shared/CameraRig'
 import { useStadium } from './store/useStadium'
 import { BookingLinks } from './ui/Booking'
+import { Collapse } from './ui/Collapse'
 import { PanelToggle } from './ui/PanelToggle'
 import { SidePanel } from './ui/SidePanel'
+import { TINTED } from './ui/styles'
 import { Cover } from './ui/Cover'
 import { Loading } from './ui/Loading'
 import { TimeToggle } from './ui/TimeToggle'
@@ -14,18 +16,18 @@ preloadStadium() // start fetching the city data in parallel with the scene code
 const Scene = lazy(loadScene)
 
 function ZoomButtons() {
+  // on phones the seat card is tall, so the buttons move up out of its way
+  const seat = useStadium((s) => s.mode === 'seat')
   const btn =
-    'glass grid size-10 cursor-pointer place-items-center text-xl leading-none transition-transform active:scale-90'
+    'grid size-11 cursor-pointer place-items-center text-xl leading-none transition active:scale-90 active:bg-ink/10'
   return (
-    <div className="pointer-events-auto absolute right-3 bottom-[34vh] flex flex-col overflow-hidden rounded-xl md:right-4 md:bottom-4">
-      <button
-        aria-label="Zoom in"
-        onClick={() => zoomBy(1)}
-        className={`${btn} rounded-none border-b-0`}
-      >
+    <div
+      className={`glass pointer-events-auto absolute right-3 flex flex-col overflow-hidden rounded-full md:top-auto md:right-4 md:bottom-4 ${seat ? 'top-20' : 'bottom-[37vh]'}`}
+    >
+      <button aria-label="Zoom in" onClick={() => zoomBy(1)} className={btn}>
         +
       </button>
-      <button aria-label="Zoom out" onClick={() => zoomBy(-1)} className={`${btn} rounded-none`}>
+      <button aria-label="Zoom out" onClick={() => zoomBy(-1)} className={btn}>
         −
       </button>
     </div>
@@ -39,34 +41,32 @@ function SeatOverlay() {
   if (!sel) return null
   const i = seatLabel(sel.stand, sel.index)
   return (
-    <div className="glass pointer-events-auto absolute inset-x-2 bottom-3 mx-auto flex flex-col rounded-2xl p-5 md:inset-x-auto md:top-20 md:bottom-auto md:left-4 md:mx-0 md:w-[30rem]">
-      <div className="flex items-center justify-between gap-3">
-        <div className="text-sm">
-          <div className="font-semibold">{STANDS[sel.stand].name}</div>
-          <div className="text-mute">
-            {i.tier} · Block {i.block} · Row {i.row} · Seat {i.num}
-          </div>
-        </div>
-        <PanelToggle flip />
-      </div>
-      <div
-        className={`grid transition-[grid-template-rows] duration-300 ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-      >
-        <div className="min-h-0 overflow-hidden">
-          <div className="flex flex-col gap-3 pt-3">
-            <BookingLinks />
-            <button
-              onClick={backToBlock}
-              className="flex w-full cursor-pointer items-center justify-center rounded-lg border border-accent bg-accent/10 px-3 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-ink"
-            >
-              Choose different seat
-            </button>
-            <div className="text-center text-xs text-mute">
-              Drag to look around · Scroll or pinch to zoom
+    <div className="glass materialize pointer-events-auto absolute inset-x-2 bottom-3 mx-auto flex flex-col rounded-[28px] p-3 md:inset-x-auto md:top-20 md:bottom-auto md:left-4 md:mx-0 md:w-[30rem]">
+      <Collapse
+        open={open}
+        draggable
+        header={
+          <div className="flex items-center justify-between gap-3 px-1.5">
+            <div className="text-sm">
+              <div className="font-semibold">{STANDS[sel.stand].name}</div>
+              <div className="text-mute">
+                {i.tier} · Block {i.block} · Row {i.row} · Seat {i.num}
+              </div>
             </div>
+            <PanelToggle flip />
+          </div>
+        }
+      >
+        <div className="flex flex-col gap-3 pt-3">
+          <BookingLinks />
+          <button onClick={backToBlock} className={TINTED}>
+            Choose different seat
+          </button>
+          <div className="text-center text-xs text-mute">
+            Drag to look around · Scroll or pinch to zoom
           </div>
         </div>
-      </div>
+      </Collapse>
     </div>
   )
 }
@@ -93,7 +93,7 @@ export default function App() {
           <a
             href={import.meta.env.BASE_URL}
             title="Choose another stadium"
-            className="glass pointer-events-auto rounded-full px-4 py-2 text-sm font-semibold tracking-tight text-ink no-underline"
+            className="glass pointer-events-auto rounded-full px-4 py-2 text-sm font-semibold tracking-tight text-ink no-underline active:scale-[.97]"
           >
             Sight<span className="text-accent">Screen</span>
           </a>

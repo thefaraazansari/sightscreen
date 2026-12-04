@@ -89,7 +89,7 @@ export function BlockPickers() {
 }
 
 const pill =
-  'level-pill pointer-events-none select-none whitespace-nowrap rounded-full bg-black/45 px-3 py-1.5 text-sm font-semibold text-white shadow-md backdrop-blur-sm'
+  'glass pointer-events-none select-none whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold max-md:translate-x-[65%] max-md:text-xs'
 
 const LETTER = 7 // metres
 const letterGeo = new PlaneGeometry(1, 1)

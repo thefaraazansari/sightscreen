@@ -52,14 +52,18 @@ export function Tooltip() {
     body = (
       <>
         <div className="font-semibold">{STANDS[stand].name}</div>
-        <div className="text-mute">{(f[0] + f[1] + f[2]).toLocaleString(stadium.numberLocale)} seats</div>
+        <div className="text-mute">
+          {(f[0] + f[1] + f[2]).toLocaleString(stadium.numberLocale)} seats
+        </div>
       </>
     )
   }
   return (
     <div ref={el} className="pointer-events-none fixed top-0 left-0 z-20">
       {body && (
-        <div className="glass rounded-lg px-3 py-2 text-xs whitespace-nowrap shadow-lg">{body}</div>
+        <div className="glass materialize rounded-2xl px-3 py-2 text-xs whitespace-nowrap">
+          {body}
+        </div>
       )}
     </div>
   )
