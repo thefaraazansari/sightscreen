@@ -28,13 +28,24 @@ Buying a ticket usually means guessing from a flat seating chart, and you only l
 <table>
   <tr>
     <td align="center">
-      <img src="docs/previews/stadium.jpg" alt="Wankhede Stadium overview with the list of stands" width="420"><br>
-      🏏 Explore the ground · Pick a stand
+      <img src="docs/previews/stadium.jpg" alt="Wankhede Stadium overview at night with the list of stands" width="420"><br>
+      🏏 Wankhede Stadium · Night
     </td>
     <td width="40"></td>
     <td align="center">
-      <img src="docs/previews/seat-view.jpg" alt="View of the pitch from a seat at night, with booking links" width="420"><br>
-      💺 View from your seat · Book it
+      <img src="docs/previews/seat-view.jpg" alt="View of the pitch from a Wankhede seat at night, with booking links" width="420"><br>
+      💺 Wankhede seat view · Night
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/previews/mcg-evening.jpg" alt="Melbourne Cricket Ground overview in the evening with the list of stands" width="420"><br>
+      🏏 Melbourne Cricket Ground · Evening
+    </td>
+    <td width="40"></td>
+    <td align="center">
+      <img src="docs/previews/mcg-seat-evening.jpg" alt="View of the pitch from a Melbourne Cricket Ground seat in the evening, with booking links" width="420"><br>
+      💺 MCG seat view · Evening
     </td>
   </tr>
 </table>
