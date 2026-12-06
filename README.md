@@ -7,8 +7,12 @@
 **See your seat's view before you buy the ticket.**
 
 [![Deploy](https://github.com/thefaraazansari/sightscreen/actions/workflows/deploy.yml/badge.svg)](https://github.com/thefaraazansari/sightscreen/actions/workflows/deploy.yml)
-[![Live Demo](https://img.shields.io/badge/demo-live-2ea043)](https://thefaraazansari.github.io/sightscreen/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
+[![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?logo=threedotjs&logoColor=white)](https://threejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vitejs.dev)
 
 ### [🏟️ Live Demo](https://thefaraazansari.github.io/sightscreen/)
 
